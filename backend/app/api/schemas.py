@@ -98,3 +98,20 @@ class Experiment2Request(BaseModel):
 class Experiment3Request(BaseModel):
     version_id: str = Field(min_length=64, max_length=64)
     model_config = ConfigDict(extra='forbid')
+
+class Experiment4Request(BaseModel):
+    version_id: str = Field(min_length=64,max_length=64)
+    mode: Literal['pair','batch','protocol'] = 'pair'
+    source_profile: str | None = None
+    target_profile: str | None = None
+    graph_configuration: Literal['G1','G2','G3'] = 'G1'
+    tau: Literal[1,2,3,4] = 1
+    lambda_: Literal[0,0.5,1,2] = Field(default=1,alias='lambda')
+    weight_source: Literal['skill_weights_by_role_final_v2.csv','role_skill_weights.csv'] = 'skill_weights_by_role_final_v2.csv'
+    unknown_source_level: Literal[0,1,2] = 0
+    model_config = ConfigDict(extra='forbid',populate_by_name=True)
+    @model_validator(mode='after')
+    def pair_required(self):
+        if self.mode=='pair' and (not self.source_profile or not self.target_profile or self.source_profile==self.target_profile):
+            raise ValueError('Choose two distinct source/target profiles')
+        return self

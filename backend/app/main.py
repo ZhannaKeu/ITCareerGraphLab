@@ -10,7 +10,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from .config import settings
 from .db import get_db
 from .models import DatasetVersion, SourceRecord, ExperimentRun
-from .api.schemas import ExperimentRequest, RevisionRequest, VersionComparisonRequest, Entity, VerificationStatus, ResearchRequest, RelationImpactRequest, Experiment2Request, Experiment3Request
+from .api.schemas import ExperimentRequest, RevisionRequest, VersionComparisonRequest, Entity, VerificationStatus, ResearchRequest, RelationImpactRequest, Experiment2Request, Experiment3Request, Experiment4Request
 from .services.versions import key
 from .services.experiments import load_snapshot, run_experiment, provenance, execute_run, DatasetUnavailable
 
@@ -265,3 +265,39 @@ def experiment3_export(run_id: str, filename: str, db=Depends(get_db)):
     body,media_type=export_file(saved.payload,filename)
     return StreamingResponse(iter([body]),media_type=media_type,headers={
         'Content-Disposition':f'attachment; filename="{filename}"','X-Run-ID':run_id,'X-Dataset-Version':saved.version_id})
+
+
+@app.post('/api/experiments/experiment4')
+def experiment4(request: Experiment4Request, db=Depends(get_db)):
+    from .services.experiment4 import execute_experiment4
+    return execute_experiment4(db,load_snapshot(db,request.version_id),request)
+
+
+@app.get('/api/experiments/experiment4/{run_id}/exports/{filename}')
+def experiment4_export(run_id: str, filename: str, db=Depends(get_db)):
+    from .services.experiment4 import export_file,EXPORTS
+    if filename not in EXPORTS: raise HTTPException(404,'Unknown export file')
+    saved=db.get(ExperimentRun,run_id)
+    if not saved or saved.kind!='experiment4': raise HTTPException(404,'Unknown Experiment 4 run')
+    body,media=export_file(saved.payload,filename)
+    return StreamingResponse(iter([body]),media_type=media,headers={'Content-Disposition':f'attachment; filename="{filename}"','X-Run-ID':run_id,'X-Dataset-Version':saved.version_id})
+
+
+@app.get('/api/experiments/experiment4/{run_id}/publication')
+def experiment4_publication(run_id: str, db=Depends(get_db)):
+    from .services.experiment4_publication import build_publication_report
+    saved=db.get(ExperimentRun,run_id)
+    if not saved or saved.kind!='experiment4': raise HTTPException(404,'Unknown Experiment 4 run')
+    try: return build_publication_report(saved.payload)
+    except ValueError as error: raise HTTPException(422,str(error)) from error
+
+
+@app.get('/api/experiments/experiment4/{run_id}/publication/exports/{filename}')
+def experiment4_publication_export(run_id: str, filename: str, db=Depends(get_db)):
+    from .services.experiment4_publication import publication_export,FILES
+    if filename not in FILES: raise HTTPException(404,'Unknown E4 publication export')
+    saved=db.get(ExperimentRun,run_id)
+    if not saved or saved.kind!='experiment4': raise HTTPException(404,'Unknown Experiment 4 run')
+    try: body,media=publication_export(saved.payload,filename)
+    except ValueError as error: raise HTTPException(422,str(error)) from error
+    return StreamingResponse(iter([body]),media_type=media,headers={'Content-Disposition':f'attachment; filename="{filename}"','X-Run-ID':run_id,'X-Dataset-Version':saved.version_id})

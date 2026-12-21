@@ -4,6 +4,14 @@
 
 React Flow показывает навыки и профессии; FastAPI рассчитывает M1/M2/M3; Recharts разделяет прямой дефицит и дополнительную prerequisite-нагрузку. Dashboard, поиск/категории/транзитивные связи, выбор ролей и уровней, параметры эксперимента, исключение/добавление связей, массовый расчёт, CSV/JSON экспорт и аудит данных реализованы.
 
+## Experiment 4 — Learning Sequence Evaluation
+
+Самостоятельный компонент поверх неизменной M3: Weight-first, ID-first, Topological-only и новый weighted-ready M3 sequence. Comparison A использует одинаковые closed-задачи, B — direct-планы B1/B2 и closed B3/M3. Симуляция проверяет уровни prerequisites при каждом повышении; недопустимая задача блокируется. Длина, состав, planned/feasible coverage и B/λB разделены. Это формальная проверка графовых ограничений, не доказательство качества или ускорения обучения.
+
+В разделе **Research Experiments → Experiment 4** доступны одна пара, 182 перехода и полный протокол **48 сценариев / 69888 оценок планов**, визуализации и CSV/JSON/SVG/PNG. Работают FastAPI/PostgreSQL и GitHub Pages Worker. Старый learning_order не переименован в новый алгоритм, CSV/формулы/Experiments 1–3 сохранены.
+
+[Аудит, алгоритмы, метрики и ручная проверка](docs/experiment4.md) · [Тесты, наблюдения и перечень файлов](docs/experiment4-verification.md). Для полной сверки Pages генерируйте `.venv/bin/python scripts/prepare_pages.py --references --experiment4-references`, затем `PAGES_PARITY=1 npm test --prefix frontend`. Приложение и браузер разработчиком не запускались.
+
 ## Публичная версия на GitHub Pages
 
 Подготовлен отдельный **browser-compute** режим без FastAPI, внешней БД и регистрации. Он использует опубликованный JSON-снимок десяти CSV, рассчитывает M1/M2/M3 и Experiments 1–3 в TypeScript Web Worker и экспортирует CSV/JSON/SVG/PNG. Входные данные read-only, пользовательские расчёты — только в памяти вкладки. Локальная версия FastAPI/PostgreSQL сохранена.

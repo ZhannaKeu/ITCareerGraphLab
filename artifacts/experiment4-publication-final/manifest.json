@@ -1,0 +1,90 @@
+{
+  "report_version": "experiment4-publication-1.0.0",
+  "report_id": "0ab5250e917b60179bdc189e0c59047a8f6d3271a62a50640bd7df594d973a0b",
+  "source_run_id": "f5b787e19b727d4243efcfe509764365a75c1069af443757cd19b89478993d87",
+  "dataset": "931ef23ff96179ef8aa9567604b6f13b292cb616b40f6131d726873ddfb30751",
+  "record_hash": "a010c4b6a6a5b74b314af30c2a5ba6cb0b9359d1d100f0303883d534fb81511c",
+  "source_data_hash": "93aef3e71b22478c828f34f98f465f2c3019c78999e291fdda52d8036fe7ca76",
+  "counts": {
+    "profiles": 14,
+    "targets_per_source": 13,
+    "transitions_per_cell": 182,
+    "graph_tau_cells": 12,
+    "structures": 2184,
+    "main_plan_evaluations": 17472,
+    "all_lambda_cells": 48,
+    "supplementary_only_lambda_cells": 36,
+    "positive_burden_structures": 1089
+  },
+  "invariants": {
+    "passed": true,
+    "execution_plans_checked": 17472,
+    "failure_count": 0,
+    "errors": [],
+    "error_list_truncated": false
+  },
+  "files": {
+    "e4-publication-summary.csv": {
+      "sha256": "eba024c83c655fd25ce1fd9dde94de5c2791200c9d09ae4d38a78f15256c4ec9",
+      "bytes": 162751
+    },
+    "e4-publication-transitions.csv": {
+      "sha256": "ffa9b432bb5ec4ad0c9f24702b0f4d39f312fe66a7fb4ccf03ae325cf8b7c894",
+      "bytes": 14289884
+    },
+    "e4-publication-b3-m3.csv": {
+      "sha256": "4f9a80c9453bb67e6313e8fca4a1d3a8c590c8d50cc6a9785583e8e7a1f94260",
+      "bytes": 37194
+    },
+    "e4-publication-b3-m3-transitions.csv": {
+      "sha256": "bd434ada871365fc8544d5f2b33655cf6ef7ae30a4dc432e9f300e71a22952f6",
+      "bytes": 3195733
+    },
+    "e4-publication-report.json": {
+      "sha256": "c05f995e6aef67a9b31078e5365d10c6b68591dc0e51d52aa30d6fe1965c2265",
+      "bytes": 407166
+    },
+    "experiment4-results.json": {
+      "sha256": "05865f36c701e72affe8950679ccce2995526789cd887a700115ddf551ad644b",
+      "bytes": 44035352
+    }
+  },
+  "input_sha256": {
+    "datasets/skills.csv": "e0932d7b384c4bac58f956508dcb68c63633f13c395516c6a6d19366b5850a2d",
+    "datasets/role_requirements.csv": "3e55d2e330dc5a63c4d6b2cbe44bcf80882ce356ef325cc298183b76b2dd3827",
+    "datasets/skill_dependents.csv": "9ea1549b81c124171c308bd5142242af496ace558b9717d60a03a5d914f447e5",
+    "datasets/skill_groups.csv": "d23b3e94501c69e11a34ca34f5d7bfb69b487a7029f2598862b0783739b70193",
+    "datasets/README.md": "adaab4b9234dbee7d1fc58c7361af689aa28063cbd2edc3262b25fb0f91de167",
+    "datasets/course_skills.csv": "8206a8a376756c6f08890968015bee31177abbc95195613964ffca7b1139138c",
+    "datasets/skill_levels.csv": "af8df77ebf939c487ceee03beef8a554b9af1fdb4e9230cdd32e7a920d39edc3",
+    "datasets/prerequisite_relations_v2.json": "9f3d2407edbb32f3db77eb22af39bd4291ff0c5a77b413ffcb205e9a2a15862f",
+    "datasets/generate_demo.py": "19b2895bf3d32e95e16dd379fbcc7aaa509705c5953f4dbcf2883abaa8a71749",
+    "datasets/prerequisites.csv": "e4877d587f7d44f8b8e9ae9d692b509cda0f989e1d94482ec32509e2d3278540",
+    "datasets/skill_weights_by_role_final_v2.csv": "0bf1cb66cea8ba0a46aaefc2442d6d71870e5b6d272bb995c183d3f99c1cca92",
+    "datasets/role_skill_weights.csv": "f5fa4a63b0557b54508384e6dcbb8caf154a8833cc56477e81daab99e76e4812",
+    "datasets/skill_mapping.csv": "75048fe10271165ec39912ec73d954acdcddcdef94b593cf158c683340abb5d3",
+    "datasets/demo/skills.csv": "5a0576e0b393371714817c03ed9cbd8f63958f092b966af262ac0aa0876e8af5",
+    "datasets/demo/role_requirements.csv": "9a553044cf5673be259cda0c6db62b74761cfb72f79da9a142d9d6f86dac0a23",
+    "datasets/demo/skill_dependents.csv": "af9034d0050cb0949b0e75487755abcd2a016653e5a216ab994e6258becb4eb6",
+    "datasets/demo/skill_groups.csv": "ff6aea1c6d6f2c58556fb56635c6148cb691fb05f0bf6416ddebeaac963c864f",
+    "datasets/demo/course_skills.csv": "74529adeacb6732a426e9cda92fbf38649a8bc5fba44ddc846f2e8bc813b15c0",
+    "datasets/demo/skill_levels.csv": "d7874ab5e2dec7e5d6c3f7fd5494c88cdab360b43eb409dfc6317fca51cc3c41",
+    "datasets/demo/prerequisites.csv": "114424146b5c3a472db5f033756b0a9c91bea0cb93be27c5af8fae75689c0c2e",
+    "datasets/demo/skill_weights_by_role_final_v2.csv": "92827ba5b8dba734ac3a7ccfd9bb5c5b5e17b981c9d3f56e3eb551823c32120f",
+    "datasets/demo/role_skill_weights.csv": "6c9e1727556f5debb79cc99efe37c0d4249e6af11483ed9641ea5ad3463f2176",
+    "datasets/demo/skill_mapping.csv": "6a2dadb14787338d1ddb26be958b9f8242ad0f87c8985eb56371d118b9e705b6",
+    "frontend/public/data/manifest.json": "d5852fb193d01981a085e83bb435ad09c1167e885fcff85841516eac7d213294",
+    "frontend/public/data/published.json": "0e79025f7f0c25997af0d095431c278932eacd9cff2d12a24c0cde0a7fb33e40"
+  },
+  "inputs_unchanged": true,
+  "performance": {
+    "python": "3.11.9",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "fresh_structural_evaluations": 2184,
+    "mode": "isolated full protocol",
+    "load_or_compute_seconds": 4.636777457984863,
+    "report_seconds": 1.850749375007581,
+    "export_seconds": 0.6893210420093965,
+    "process_peak_rss_mib": 558.78125
+  }
+}
