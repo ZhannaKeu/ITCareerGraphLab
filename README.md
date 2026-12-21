@@ -6,7 +6,7 @@ React Flow показывает навыки и профессии; FastAPI ра
 
 ## Experiment 1b — повторный учёт дефицита навыков
 
-Офлайн-эксперимент сравнивает B0 (M2), B1 (прямой дефицит + полная prerequisite-нагрузка), B2 (максимум прямого и prerequisite-дефицита) и неизменную M3 на G1/G2/G3 × τ 1–4 × λ 0,5/1/2 (36 сценариев, 6552 перехода). При λ = 1 B2 = M3. Ядро, E1–E4 и CSV не изменены; в БД ничего не сохраняется. Ручной запуск: `.venv/bin/python scripts/run_experiment1b.py --output reports/experiment1b`. [Протокол, тесты и чек-лист](docs/experiment1b.md).
+Офлайн-эксперимент сравнивает B0 (M2), B1 (прямой дефицит + полная prerequisite-нагрузка), B2 (максимум прямого и prerequisite-дефицита) и неизменную M3 на G1/G2/G3 × τ 1–4 × λ 0,5/1/2 (36 сценариев, 6552 перехода). При λ = 1 B2 = M3. Ядро, E1–E3 и CSV не изменены; в БД ничего не сохраняется. Ручной запуск: `.venv/bin/python scripts/run_experiment1b.py --output reports/experiment1b`. [Протокол, тесты и чек-лист](docs/experiment1b.md).
 
 ## Публичная версия на GitHub Pages
 
