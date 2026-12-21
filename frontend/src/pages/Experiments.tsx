@@ -1,5 +1,4 @@
-import { useState } from 'react'
-import { useMutation } from '@tanstack/react-query'
+import { useExperimentState, useExperimentMutation } from '../experiments/state'
 import { Download, FlaskConical, Play, RotateCcw } from 'lucide-react'
 import { stableJSON } from '../lib/provenance'
 import { api, downloadCSV } from '../api'
@@ -8,9 +7,9 @@ import GraphConfigurationSelect from '../components/GraphConfigurationSelect'
 import { ProfileSelect } from './Career'
 import { BatchChart, DetailTable, ResultChart, Scenario, ScoreCards } from '../components/Results'
 export default function Experiments({params,setParams,profiles,graph,comparison,loading,error,onResults,availability}:{params:Params;setParams:(p:Params)=>void;profiles:Profile[];graph:Graph;comparison?:Comparison;loading:boolean;error:Error|null;onResults?:()=>void;availability?:GraphAvailability}){
- const [batch,setBatch]=useState<Batch>();const [page,setPage]=useState(0);const [exportError,setExportError]=useState('');const [exporting,setExporting]=useState(false)
- const [edgeSource,setEdgeSource]=useState(graph.nodes[0]?.id??'');const [edgeTarget,setEdgeTarget]=useState(graph.nodes[1]?.id??'')
- const mutation=useMutation({mutationFn:(p:Params)=>api<Batch>('/experiments/batch',p),onSuccess:data=>{setBatch(data);setPage(0)}})
+ const [batch,setBatch]=useExperimentState<Batch>('base:'+params.version_id,'batch');const [page,setPage]=useExperimentState('base:'+params.version_id,'page',0);const [exportError,setExportError]=useExperimentState('base:'+params.version_id,'exportError','');const [exporting,setExporting]=useExperimentState('base:'+params.version_id,'exporting',false)
+ const [edgeSource,setEdgeSource]=useExperimentState('base:'+params.version_id,'edgeSource',graph.nodes[0]?.id??'');const [edgeTarget,setEdgeTarget]=useExperimentState('base:'+params.version_id,'edgeTarget',graph.nodes[1]?.id??'')
+ const mutation=useExperimentMutation(['base',params.version_id,'1'],{mutationFn:(p:Params)=>api<Batch>('/experiments/batch',p),onSuccess:data=>{setBatch(data);setPage(0)}})
  const patch=(p:Partial<Params>)=>setParams({...params,...p})
  const toggle=(edge:[string,string])=>{const exists=params.excluded_edges.some(([a,b])=>a===edge[0]&&b===edge[1]);patch({excluded_edges:exists?params.excluded_edges.filter(([a,b])=>a!==edge[0]||b!==edge[1]):[...params.excluded_edges,edge]})}
  const stale=batch&&stableJSON(batch.provenance.parameters)!==stableJSON(params)

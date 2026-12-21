@@ -1,7 +1,10 @@
+import { buildPublicationReport, publicationExport } from './experiment4Publication'
+import { sequenceExport } from './experiment4'
 import { BrowserEngine } from './engine'
 import type { Published, Wire } from './model'
 import { csv, experimentFile } from './exports'
 export class PublicSession {
+ private readonly publicationReports=new Map<string,Promise<Wire>>()
  readonly engine:BrowserEngine
  constructor(data:Published){const freeze=(value:any)=>{if(value&&typeof value==='object'&&!Object.isFrozen(value)){Object.freeze(value);for(const child of Object.values(value))freeze(child)}};freeze(data);this.engine=new BrowserEngine(data)}
  async request(path:string,body?:Wire):Promise<any>{
@@ -17,9 +20,12 @@ export class PublicSession {
   if(p.startsWith('/versions/')){const match=p.match(/^\/versions\/([^/]+)\/(records|history)$/);if(!match||match[1]!==data.dataset.id)throw Error('Unknown published version');if(match[2]==='history')return data.history;const offset=Number(q.get('offset')??0),limit=Number(q.get('limit')??50);this.pagination(offset,limit,200);const rows=data.records.filter((r:Wire)=>(!q.get('entity')||r.entity===q.get('entity'))&&(!q.get('status')||r.status===q.get('status')));return {total:rows.length,records:rows.slice(offset,offset+limit)}}
   if(p==='/runs'){const offset=Number(q.get('offset')??0),limit=Number(q.get('limit')??50);this.pagination(offset,limit,200);return [...this.engine.runs.values()].reverse().slice(offset,offset+limit).map(r=>({id:r.provenance.run_id,version_id:data.dataset.id,kind:r.provenance.experiment_kind,parameters:r.provenance.parameters,created_at:this.engine.createdAt.get(r.provenance.run_id)}))}
   if(p.startsWith('/runs/')){const run=this.engine.runs.get(p.slice(6));if(!run)throw Error('Run not present in this tab. Reloading clears in-memory experiments.');return run}
-  const exportMatch=p.match(/^\/experiments\/(experiment[23])\/([^/]+)\/exports\/([^/]+)$/)
-  if(exportMatch){const run=this.engine.runs.get(exportMatch[2]);if(!run||run.provenance.experiment_kind!==exportMatch[1])throw Error('Run not present in this tab');return experimentFile(run,decodeURIComponent(exportMatch[3]))}
+  const publication=p.match(/^\/experiments\/experiment4\/([^/]+)\/publication(?:\/exports\/([^/]+))?$/)
+  if(publication){const run=this.engine.runs.get(publication[1]);if(!run||run.provenance.experiment_kind!=='experiment4')throw Error('Run not present in this tab');let report=this.publicationReports.get(publication[1]);if(!report){report=buildPublicationReport(run);this.publicationReports.set(publication[1],report);void report.catch(()=>this.publicationReports.delete(publication[1]))}return publication[2]?publicationExport(run,decodeURIComponent(publication[2]),await report):report}
+  const exportMatch=p.match(/^\/experiments\/(experiment[234])\/([^/]+)\/exports\/([^/]+)$/)
+  if(exportMatch){const run=this.engine.runs.get(exportMatch[2]);if(!run||run.provenance.experiment_kind!==exportMatch[1])throw Error('Run not present in this tab');return exportMatch[1]==='experiment4'?sequenceExport(run,decodeURIComponent(exportMatch[3])):experimentFile(run,decodeURIComponent(exportMatch[3]))}
   if(!body)throw Error('Unsupported public operation')
+  if(p==='/experiments/experiment4')return this.engine.experiment4(body)
   if(p==='/experiments/compare')return this.engine.batch(body,'pair')
   if(p==='/experiments/batch')return this.engine.batch(body)
   if(p==='/experiments/research')return this.engine.research(body)

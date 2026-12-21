@@ -29,7 +29,9 @@ jobs:
           pip install -r backend/requirements.lock
           npm ci --prefix frontend
       - name: Generate allowlisted public data and isolated Python references
-        run: python scripts/prepare_pages.py --references
+        run: |
+          python scripts/prepare_pages.py --references --experiment4-references
+          python scripts/finalize_experiment4.py --reference-only
       - name: Verify browser/backend parity and frontend regressions
         env:
           PAGES_PARITY: '1'

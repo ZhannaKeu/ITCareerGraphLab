@@ -3,7 +3,7 @@ import { cleanup, fireEvent, render, waitFor } from '@testing-library/react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import App from '../App'
 vi.mock('../publication/mode',async original=>({...await original<typeof import('../publication/mode')>(),PUBLIC_MODE:true}))
-vi.mock('../api',()=>({api:vi.fn(),downloadCSV:vi.fn(),downloadExperiment2:vi.fn(),downloadExperiment3:vi.fn()}))
+vi.mock('../api',()=>({api:vi.fn(),downloadCSV:vi.fn(),downloadExperiment2:vi.fn(),downloadExperiment3:vi.fn(),downloadExperiment4:vi.fn()}))
 vi.mock('recharts',()=>({ResponsiveContainer:()=>null,BarChart:()=>null,Bar:()=>null,CartesianGrid:()=>null,XAxis:()=>null,YAxis:()=>null,Tooltip:()=>null,Legend:()=>null}))
 import { api } from '../api'
 afterEach(()=>{cleanup();window.location.hash='';vi.restoreAllMocks()})

@@ -28,3 +28,19 @@ export async function downloadExperiment3(runId:string,filename:string){
  if(!response.ok){const e=await response.json().catch(()=>({detail:response.statusText}));throw new Error(typeof e.detail==='string'?e.detail:JSON.stringify(e.detail))}
  const url=URL.createObjectURL(await response.blob());const link=document.createElement('a');link.href=url;link.download=filename;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
 }
+
+export async function downloadExperiment4(runId:string,filename:string){
+ const path=`/experiments/experiment4/${encodeURIComponent(runId)}/exports/${encodeURIComponent(filename)}`
+ if(PUBLIC_MODE)return publicDownload(path)
+ const response=await fetch(`${base}/api${path}`)
+ if(!response.ok){const error=await response.json();throw new Error(typeof error.detail==='string'?error.detail:JSON.stringify(error.detail))}
+ downloadBlob(await response.blob(),filename)
+}
+
+export async function downloadExperiment4Publication(runId:string,filename:string){
+ const path=`/experiments/experiment4/${encodeURIComponent(runId)}/publication/exports/${encodeURIComponent(filename)}`
+ if(PUBLIC_MODE)return publicDownload(path)
+ const response=await fetch(`${base}/api${path}`)
+ if(!response.ok){const error=await response.json();throw new Error(typeof error.detail==='string'?error.detail:JSON.stringify(error.detail))}
+ downloadBlob(await response.blob(),filename)
+}

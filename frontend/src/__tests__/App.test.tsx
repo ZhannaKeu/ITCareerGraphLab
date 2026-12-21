@@ -11,7 +11,7 @@ const result={source_profile:'backend:junior',target_profile:'fullstack:middle',
 const provenance={dataset:'v1',run_id:'test-run-1',parameters:{},is_demo:false}
 afterEach(()=>{cleanup();vi.unstubAllGlobals()})
 function mount(){const client=new QueryClient({defaultOptions:{queries:{retry:false},mutations:{retry:false}}});return render(<QueryClientProvider client={client}><App/></QueryClientProvider>)}
-function mockApi(fail=false){vi.stubGlobal('fetch',vi.fn(async(url:unknown)=>{const path=String(url);const data=path.includes('/datasets')?[]:path.includes('/dashboard')?dashboard:path.includes('/skills/graph')?graph:path.includes('/profiles')?profiles:path.includes('/experiments/batch')?{results:[result],provenance}:{result,provenance};return {ok:!fail,status:fail?503:200,statusText:'Unavailable',json:async()=>fail?{detail:'Database unavailable'}:data}}))}
+function mockApi(fail=false){vi.stubGlobal('fetch',vi.fn(async(url:unknown)=>{const path=String(url);const data=path.includes('/runs')?[]:path.includes('/datasets')?[]:path.includes('/dashboard')?dashboard:path.includes('/skills/graph')?graph:path.includes('/profiles')?profiles:path.includes('/experiments/batch')?{results:[result],provenance}:{result,provenance};return {ok:!fail,status:fail?503:200,statusText:'Unavailable',json:async()=>fail?{detail:'Database unavailable'}:data}}))}
 describe('Research workspace integration',()=>{
  it('loads API data, searches skills and calculates a batch from controls',async()=>{
   mockApi();const view=mount()

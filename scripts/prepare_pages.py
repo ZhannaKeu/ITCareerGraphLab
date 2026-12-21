@@ -18,7 +18,7 @@ from app.services.relation_graphs import graph_configuration,digest
 from app.services.versions import public_records,history
 from app.main import dashboard,graph,datasets,profiles
 
-def prepare(references=False):
+def prepare(references=False, sequence_references=False):
     engine=create_engine('sqlite://');Base.metadata.create_all(engine)
     with Session(engine,expire_on_commit=False) as db:
         import_dataset(db,ROOT/'datasets');s=load_snapshot(db)
@@ -61,6 +61,24 @@ def prepare(references=False):
             folder=ROOT/'frontend/.parity';folder.mkdir(exist_ok=True)
             with gzip.open(folder/'reference.json.gz','wt',encoding='utf-8') as f: json.dump(ref,f,ensure_ascii=False,allow_nan=False,default=str)
             print('Private test-only references generated; never copied to public/dist')
+        if sequence_references:
+            from app.api.schemas import Experiment4Request
+            from app.services.experiment4 import execute_experiment4
+            from app.research.sequences import evaluate_problem
+            protocol=execute_experiment4(db,s,Experiment4Request(version_id=s.version.id,mode='protocol'))
+            cases=[]
+            for unknown in (0,1,2):
+                for weight in ('skill_weights_by_role_final_v2.csv','role_skill_weights.csv'):
+                    request=Experiment4Request(version_id=s.version.id,source_profile='backend:junior',target_profile='fullstack:middle',graph_configuration='G2',tau=3,lambda_=2,unknown_source_level=unknown,weight_source=weight)
+                    cases.append({'parameters':request.model_dump(mode='json',by_alias=True),'payload':execute_experiment4(db,s,request)})
+            units=[]
+            for source,target,edges in [({}, {'c':2}, [('a','b'),('b','c')]), ({'a':1},{'a':2,'b':2},[('a','b')]), ({'a':3},{'a':4,'b':2},[('a','b')]), ({'a':0,'b':None},{'b':None},[('a','b')]), ({},{},[]), ({},{'c':2,'d':2},[('a','c'),('b','c'),('a','d')])]:
+                for unknown in (0,1,2):
+                    inputs={'skills':['a','b','c','d'],'edges':edges,'source':source,'target':target,'weights':{'a':1.,'b':1.,'c':1.,'d':2.},'tau':3,'lambda_':2,'unknown_source_level':unknown}
+                    units.append({'input':inputs,'result':evaluate_problem(**inputs)})
+            folder=ROOT/'frontend/.parity';folder.mkdir(exist_ok=True)
+            with gzip.open(folder/'reference4.json.gz','wt',encoding='utf-8') as f:json.dump({'protocol':protocol,'cases':cases,'units':units},f,ensure_ascii=False,allow_nan=False)
+            print('Experiment 4 test-only references generated; never deployed')
     engine.dispose()
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--references',action='store_true');prepare(p.parse_args().references)
+    p=argparse.ArgumentParser();p.add_argument('--references',action='store_true');p.add_argument('--experiment4-references',action='store_true');args=p.parse_args();prepare(args.references,args.experiment4_references)

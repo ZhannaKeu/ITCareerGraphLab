@@ -1,3 +1,4 @@
+import { runSequenceExperiment } from './experiment4'
 import { calculate, canonical, digest, lex, mean, validate } from './model'
 import type { Published, Wire } from './model'
 import { compareRankings, histogram, rankingComparison, relationSummary, robustnessMetrics, summarize } from './statistics'
@@ -41,6 +42,7 @@ export class BrowserEngine {
   const parameters={experiment:template,graphs:GRAPHS,taus,lambdas,profile_ids:profiles,weight_rule:'MAX(weight_0_1) after skill_mapping; explicit unit fallback unchanged',top_k:[3,5],scenario_count:60},provenance=await this.metadata('experiment2',parameters,{analysis_version:'experiment2-sensitivity-1.0.0'})
   return this.save({provenance,configurations:this.data.configurations,scenario_count:60,scenarios,rankings,graph_rankings:graphRankings,graph_comparisons:study.sensitivity_comparisons})
  }
+ async experiment4(request:Wire){const payload=await runSequenceExperiment(this.data,request,params=>this.metadata('experiment4',params,{analysis_version:'experiment4-sequences-1.0.0',sequence_implementation:'experiment4-weighted-ready-1.0.0',sequence_layer:'New Experiment 4 component; legacy learning_order is unchanged',unknown_policy:{source:params.unknown_source_level,target:4,group_requirements:'excluded, retained'},rules:{task:'One merged skill-level upgrade; explicit source assumptions',simulation:'Single pass; unmet incoming level blocks execution',coverage:'Feasible completion separate from nominal plan coverage',lambda:'Weight only; structures shared, never graph/order changes'},warning:'Unverified. New sequence layer over M3, not legacy learning_order. Formal compliance is not human learning efficacy.'}));return this.save(payload)}
  private checkVersion(id:string){if(id!==this.data.dataset.id)throw Error('Only the published dataset version is available')}
  private robustResults(graph:string,tau:number,lambda:number,unknown=0,mode='B0',excluded:[string,string]|null=null){
   const ps=this.data.profiles.map((p:Wire)=>p.id).sort(lex),params=validate(this.data,{source_profile:ps[0],target_profile:ps[1],graph_configuration:graph,minimum_prerequisite_level:tau,lambda,weight_source:mode==='B1'?ALT:FINAL}),original:Record<string,Record<string,number|null>>={}
