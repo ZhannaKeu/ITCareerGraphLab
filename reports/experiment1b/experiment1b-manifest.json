@@ -1,0 +1,279 @@
+{
+  "title": "Experiment 1b — Double Counting of Skill Deficits under Prerequisite Graphs",
+  "analysis_version": "experiment1b-overlap-1.0.0",
+  "run_id": "3dd1a599f13f2816b6cd39bb8cfc78e9a7044d07bfef382d018fb8caef31c022",
+  "dataset": "931ef23ff96179ef8aa9567604b6f13b292cb616b40f6131d726873ddfb30751",
+  "record_hash": "a010c4b6a6a5b74b314af30c2a5ba6cb0b9359d1d100f0303883d534fb81511c",
+  "source_data_hash": "93aef3e71b22478c828f34f98f465f2c3019c78999e291fdda52d8036fe7ca76",
+  "classification_hash": "bec5af891d945311e0d436807e821994948403d419ff8c683d0005b63eb2a1a6",
+  "configuration_hashes": {
+    "G1": "3d73519dc7e88e32bb14cd388be6b54c2389bc3bacd6ca04278b12131dd1b67a",
+    "G2": "ce805b73d6493d030f81dd76117b9da33e944954d921b11447af1e45dfb8b762",
+    "G3": "cc22ff08483abbcc12fb962ecfdf4aa884b164ceb8a96c5f64fbe334fe83f9e8"
+  },
+  "parameters": {
+    "graphs": [
+      "G1",
+      "G2",
+      "G3"
+    ],
+    "taus": [
+      1.0,
+      2.0,
+      3.0,
+      4.0
+    ],
+    "lambdas": [
+      0.5,
+      1.0,
+      2.0
+    ],
+    "main_lambda": 1.0,
+    "weight_source": "skill_weights_by_role_final_v2.csv",
+    "weight_rule": "MAX(weight_0_1) after canonical skill mapping; explicit unit fallback unchanged",
+    "algorithm": "kahn",
+    "verification_scope": "all",
+    "profile_ids": [
+      "backend:junior",
+      "backend:middle",
+      "desktop:junior",
+      "desktop:middle",
+      "embedded:junior",
+      "embedded:middle",
+      "frontend:junior",
+      "frontend:middle",
+      "fullstack:junior",
+      "fullstack:middle",
+      "ml_engineer:junior",
+      "ml_engineer:middle",
+      "mobile:junior",
+      "mobile:middle"
+    ],
+    "top_k": [
+      3,
+      5
+    ]
+  },
+  "definitions": {
+    "B0": "Existing M2: sum w*direct/4.",
+    "B1": "Naive: M2 + lambda * sum over transitive closure of w*unmet/4, unmet=max(0, tau-known); overlap with direct deficit not excluded.",
+    "B2": "Union: sum over direct U closure of w*max(direct, unmet)/4; independent of lambda.",
+    "M3": "Existing M3: M2 + lambda * sum w*max(0, unmet-direct)/4 (residual prerequisite burden)."
+  },
+  "rules": {
+    "core": "Every transition calls the unchanged run_experiment/compare; reconstructed M2/M3 must equal the core within 1e-12, otherwise the run stops.",
+    "unknown_levels": "Unchanged core: unknown source=0, unknown target=4, missing target-role weight=1; groups excluded.",
+    "graphs": "Pinned V2 classification: G1 Original (51), G2 Strict Required (14), G3 Extended Required+Recommended (50); edge prerequisite->skill; transitive closure.",
+    "lambda": "lambda=1 is the main comparison (B2=M3 there). For lambda=0.5 and 2, M3 is not a union of level needs and B1-B2 is not an overcount; reported descriptively.",
+    "overcount": "Overcount = B1-B2, computed and summarized only at lambda=1; equals the weighted sum of min(direct, unmet) over overlapping skills.",
+    "ranking": "Per source over 13 targets; ascending score; Spearman on average ranks (null if a vector is constant); Top-K ties broken by target ID.",
+    "verification_scope": "All records including Unverified; no edge overrides; lexicographic Kahn."
+  },
+  "runtime": {
+    "python": "3.11.9",
+    "networkx": "3.6.1",
+    "numpy": "2.4.6"
+  },
+  "graph_summary": {
+    "G1": {
+      "edges": 51,
+      "nodes": 71,
+      "relation_counts": {
+        "Recommended": 36,
+        "Related": 1,
+        "Required": 14
+      }
+    },
+    "G2": {
+      "edges": 14,
+      "nodes": 71,
+      "relation_counts": {
+        "Required": 14
+      }
+    },
+    "G3": {
+      "edges": 50,
+      "nodes": 71,
+      "relation_counts": {
+        "Recommended": 36,
+        "Required": 14
+      }
+    }
+  },
+  "counts": {
+    "scenarios": 36,
+    "transitions": 6552,
+    "source_rankings": 504
+  },
+  "invariants": {
+    "rows_checked": 6552,
+    "tolerance": 1e-12,
+    "violations": {
+      "B1_ge_M3": 0,
+      "B2_eq_M3_at_lambda_1": 0,
+      "B1_eq_B2_without_overlap_at_lambda_1": 0,
+      "B1_minus_M3_eq_lambda_times_overlap": 0,
+      "M3_ge_B0": 0,
+      "zero_direct_gives_zero_scores": 0
+    },
+    "all_passed": true
+  },
+  "pytest": {
+    "tests": 41,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "input_manifest": {
+    "skills.csv": {
+      "sha256": "e0932d7b384c4bac58f956508dcb68c63633f13c395516c6a6d19366b5850a2d",
+      "bytes": 4888,
+      "headers": [
+        "skill_id",
+        "name",
+        "category",
+        "aliases",
+        "source"
+      ],
+      "rows": 71
+    },
+    "skill_mapping.csv": {
+      "sha256": "75048fe10271165ec39912ec73d954acdcddcdef94b593cf158c683340abb5d3",
+      "bytes": 1756,
+      "headers": [
+        "survey_name",
+        "skill_id",
+        "action"
+      ],
+      "rows": 71
+    },
+    "skill_groups.csv": {
+      "sha256": "d23b3e94501c69e11a34ca34f5d7bfb69b487a7029f2598862b0783739b70193",
+      "bytes": 1884,
+      "headers": [
+        "group_id",
+        "group_name",
+        "skill_id"
+      ],
+      "rows": 41
+    },
+    "skill_levels.csv": {
+      "sha256": "af8df77ebf939c487ceee03beef8a554b9af1fdb4e9230cdd32e7a920d39edc3",
+      "bytes": 812,
+      "headers": [
+        "level",
+        "name",
+        "description"
+      ],
+      "rows": 5
+    },
+    "prerequisites.csv": {
+      "sha256": "e4877d587f7d44f8b8e9ae9d692b509cda0f989e1d94482ec32509e2d3278540",
+      "bytes": 958,
+      "headers": [
+        "from_skill",
+        "to_skill"
+      ],
+      "rows": 51
+    },
+    "skill_dependents.csv": {
+      "sha256": "9ea1549b81c124171c308bd5142242af496ace558b9717d60a03a5d914f447e5",
+      "bytes": 919,
+      "headers": [
+        "skill_id",
+        "dependents",
+        "prerequisites"
+      ],
+      "rows": 71
+    },
+    "role_skill_weights.csv": {
+      "sha256": "f5fa4a63b0557b54508384e6dcbb8caf154a8833cc56477e81daab99e76e4812",
+      "bytes": 5954,
+      "headers": [
+        "role",
+        "skill_id",
+        "weight",
+        "source"
+      ],
+      "rows": 202
+    },
+    "role_requirements.csv": {
+      "sha256": "3e55d2e330dc5a63c4d6b2cbe44bcf80882ce356ef325cc298183b76b2dd3827",
+      "bytes": 9335,
+      "headers": [
+        "role",
+        "grade",
+        "item_id",
+        "item_type",
+        "required",
+        "weight",
+        "weight_source"
+      ],
+      "rows": 204
+    },
+    "course_skills.csv": {
+      "sha256": "8206a8a376756c6f08890968015bee31177abbc95195613964ffca7b1139138c",
+      "bytes": 1919,
+      "headers": [
+        "course_id",
+        "skill_id",
+        "contribution",
+        "note"
+      ],
+      "rows": 48
+    },
+    "skill_weights_by_role_final_v2.csv": {
+      "sha256": "0bf1cb66cea8ba0a46aaefc2442d6d71870e5b6d272bb995c183d3f99c1cca92",
+      "bytes": 11087,
+      "headers": [
+        "role",
+        "skill",
+        "raw_frequency",
+        "relative_weight",
+        "weight_0_1"
+      ],
+      "rows": 232
+    }
+  },
+  "input_sha256": {
+    "datasets/course_skills.csv": "8206a8a376756c6f08890968015bee31177abbc95195613964ffca7b1139138c",
+    "datasets/demo/course_skills.csv": "74529adeacb6732a426e9cda92fbf38649a8bc5fba44ddc846f2e8bc813b15c0",
+    "datasets/demo/prerequisites.csv": "114424146b5c3a472db5f033756b0a9c91bea0cb93be27c5af8fae75689c0c2e",
+    "datasets/demo/role_requirements.csv": "9a553044cf5673be259cda0c6db62b74761cfb72f79da9a142d9d6f86dac0a23",
+    "datasets/demo/role_skill_weights.csv": "6c9e1727556f5debb79cc99efe37c0d4249e6af11483ed9641ea5ad3463f2176",
+    "datasets/demo/skill_dependents.csv": "af9034d0050cb0949b0e75487755abcd2a016653e5a216ab994e6258becb4eb6",
+    "datasets/demo/skill_groups.csv": "ff6aea1c6d6f2c58556fb56635c6148cb691fb05f0bf6416ddebeaac963c864f",
+    "datasets/demo/skill_levels.csv": "d7874ab5e2dec7e5d6c3f7fd5494c88cdab360b43eb409dfc6317fca51cc3c41",
+    "datasets/demo/skill_mapping.csv": "6a2dadb14787338d1ddb26be958b9f8242ad0f87c8985eb56371d118b9e705b6",
+    "datasets/demo/skill_weights_by_role_final_v2.csv": "92827ba5b8dba734ac3a7ccfd9bb5c5b5e17b981c9d3f56e3eb551823c32120f",
+    "datasets/demo/skills.csv": "5a0576e0b393371714817c03ed9cbd8f63958f092b966af262ac0aa0876e8af5",
+    "datasets/prerequisite_relations_v2.json": "9f3d2407edbb32f3db77eb22af39bd4291ff0c5a77b413ffcb205e9a2a15862f",
+    "datasets/prerequisites.csv": "e4877d587f7d44f8b8e9ae9d692b509cda0f989e1d94482ec32509e2d3278540",
+    "datasets/role_requirements.csv": "3e55d2e330dc5a63c4d6b2cbe44bcf80882ce356ef325cc298183b76b2dd3827",
+    "datasets/role_skill_weights.csv": "f5fa4a63b0557b54508384e6dcbb8caf154a8833cc56477e81daab99e76e4812",
+    "datasets/skill_dependents.csv": "9ea1549b81c124171c308bd5142242af496ace558b9717d60a03a5d914f447e5",
+    "datasets/skill_groups.csv": "d23b3e94501c69e11a34ca34f5d7bfb69b487a7029f2598862b0783739b70193",
+    "datasets/skill_levels.csv": "af8df77ebf939c487ceee03beef8a554b9af1fdb4e9230cdd32e7a920d39edc3",
+    "datasets/skill_mapping.csv": "75048fe10271165ec39912ec73d954acdcddcdef94b593cf158c683340abb5d3",
+    "datasets/skill_weights_by_role_final_v2.csv": "0bf1cb66cea8ba0a46aaefc2442d6d71870e5b6d272bb995c183d3f99c1cca92",
+    "datasets/skills.csv": "e0932d7b384c4bac58f956508dcb68c63633f13c395516c6a6d19366b5850a2d",
+    "backend/app/research/prerequisite_relations_v2.json": "9f3d2407edbb32f3db77eb22af39bd4291ff0c5a77b413ffcb205e9a2a15862f"
+  },
+  "inputs_unchanged": true,
+  "files": {
+    "experiment1b-summary.csv": {
+      "sha256": "35fbd1b5213e02eecae0e01cd59fa11ab61bf376568529beabd73c42c008a13c",
+      "bytes": 25908
+    },
+    "experiment1b-transitions.csv": {
+      "sha256": "6cf5c70723f9766c4843aecb3875a51481bdf531b4de7b95520501fe0bc55d46",
+      "bytes": 4325345
+    },
+    "experiment1b-report.md": {
+      "sha256": "a3f41cbb1b2d8ef1bec89e8796054f1f7bc9a33d8976369bb4b219646d588f03",
+      "bytes": 14190
+    }
+  },
+  "warning": "All inputs are preliminary/Unverified. Scores are model outputs, not factual transition difficulty; no claim about real career recommendation quality without independent validation.",
+  "compute_seconds": 5.0441455830005
+}
