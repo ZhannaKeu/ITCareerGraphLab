@@ -19,3 +19,10 @@
 .experiment3-workspace{margin-bottom:32px}.robustness-heatmap{overflow:auto;max-height:720px;padding:16px}.robustness-heatmap>svg{display:block;min-width:900px;max-width:100%;height:auto}
 
 .public-provenance{white-space:pre-wrap;overflow-wrap:anywhere;padding:20px;font-size:11px}.table-scroll pre{white-space:pre-wrap;overflow-wrap:anywhere;max-width:450px;font-size:10px}
+
+/* Interface language switch (RU / EN) */
+.language-switch{display:inline-flex;border:1px solid #d6e0ea;border-radius:8px;overflow:hidden;background:#fff}
+.language-switch button{border:0;background:transparent;padding:4px 9px;font-size:12px;font-weight:600;color:#5a718b;cursor:pointer}
+.language-switch button+button{border-left:1px solid #d6e0ea}
+.language-switch button.selected{background:#16324f;color:#fff}
+.language-switch button:focus-visible{outline:2px solid #28b3a6;outline-offset:-2px}

@@ -1,12 +1,13 @@
 import type { Edge, Node } from '@xyflow/react'
 import { wrapLabel } from './chartData'
 import { annotatePNG } from './png'
+import { tr } from '../i18n'
 export type ExportMeta=Record<string,unknown>
 const escape=(s:unknown)=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 export function downloadBlob(blob:Blob,name:string){const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 export function downloadJSON(data:unknown,name:string){downloadBlob(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),name+'.json')}
 export function downloadTable(rows:Record<string,unknown>[],name:string,meta:ExportMeta){
- if(!rows.length)throw new Error('Нет строк для экспорта')
+ if(!rows.length)throw new Error(tr('Нет строк для экспорта','No rows to export'))
  const items=rows.map(r=>({...r,dataset_version:meta.dataset??meta.version_id,run_id:meta.run_id,record_hash:meta.record_hash,export_provenance:JSON.stringify(meta)}))
  const headers=[...new Set(items.flatMap(Object.keys))];const cell=(v:unknown)=>'"'+String(typeof v==='object'?JSON.stringify(v):v??'').replaceAll('"','""')+'"'
  downloadBlob(new Blob(['\uFEFF'+[headers.map(cell).join(','),...items.map(r=>headers.map(k=>cell((r as Record<string,unknown>)[k])).join(','))].join('\r\n')],{type:'text/csv;charset=utf-8'}),name+'.csv')
@@ -31,7 +32,7 @@ function footer(meta:ExportMeta,width:number,y:number){
  return `<rect x="0" y="${y}" width="${width}" height="${footerHeight(meta,width)}" fill="white"/>`+footerLines(meta,width).map((line,i)=>`<text x="18" y="${y+18+i*18}" fill="#63768a" font-family="Arial,sans-serif" font-size="10">${escape(line)}</text>`).join('')
 }
 export function graphSVG(nodes:Node[],edges:Edge[],meta:ExportMeta):string{
- const visible=nodes.filter(n=>!n.hidden);if(!visible.length)throw new Error('В графе нет видимых вершин')
+ const visible=nodes.filter(n=>!n.hidden);if(!visible.length)throw new Error(tr('В графе нет видимых вершин','The graph has no visible nodes'))
  const bounds=visible.map(n=>({x:n.position.x,y:n.position.y,w:Number(n.style?.width??186),h:Number(n.style?.height??64)}))
  const minX=Math.min(...bounds.map(b=>b.x))-30,minY=Math.min(...bounds.map(b=>b.y))-30
  const width=Math.max(1050,Math.max(...bounds.map(b=>b.x+b.w))-minX+30),height=Math.max(...bounds.map(b=>b.y+b.h))-minY+45
@@ -52,15 +53,15 @@ export function graphSVG(nodes:Node[],edges:Edge[],meta:ExportMeta):string{
 }
 export function figureSVG(element:HTMLElement,meta:ExportMeta):string{
  const original=element.querySelector('svg.recharts-surface, svg[data-export-figure]') as SVGSVGElement|null
- if(!original)throw new Error('График ещё не готов к экспорту')
- if(original.getAttribute('data-export-empty')==='true')throw new Error('Нет рассчитанных значений для экспорта')
+ if(!original)throw new Error(tr('График ещё не готов к экспорту','The chart is not ready for export yet'))
+ if(original.getAttribute('data-export-empty')==='true')throw new Error(tr('Нет рассчитанных значений для экспорта','No computed values to export'))
  const clone=original.cloneNode(true) as SVGSVGElement
  const props=['fill','stroke','stroke-width','font-family','font-size','font-weight','text-anchor','opacity','dominant-baseline']
  const originals=[original,...original.querySelectorAll('*')],copies=[clone,...clone.querySelectorAll('*')]
  originals.forEach((node,i)=>{const style=getComputedStyle(node);props.forEach(prop=>{const value=style.getPropertyValue(prop);if(value)(copies[i] as SVGElement).style.setProperty(prop,value)})})
  const width=original.viewBox.baseVal.width||Number(original.getAttribute('width'))||original.getBoundingClientRect().width
  const height=original.viewBox.baseVal.height||Number(original.getAttribute('height'))||original.getBoundingClientRect().height
- if(!(width>0&&height>0))throw new Error('Размеры графика ещё не определены; экспорт отменён')
+ if(!(width>0&&height>0))throw new Error(tr('Размеры графика ещё не определены; экспорт отменён','Chart size is not determined yet; export cancelled'))
  const padded=Math.max(width,1050)
  const title=String(meta.figure_title??'IT Career Graph Lab'),titleLines=wrapLabel(title,Math.floor((padded-40)/9))
  const headerHeight=14+titleLines.length*22
@@ -76,6 +77,6 @@ export function figureSVG(element:HTMLElement,meta:ExportMeta):string{
 export async function saveSVG(svg:string,name:string,format:'svg'|'png'){
  if(format==='svg'){downloadBlob(new Blob([svg],{type:'image/svg+xml;charset=utf-8'}),name+'.svg');return}
  const blob=new Blob([svg],{type:'image/svg+xml;charset=utf-8'}),url=URL.createObjectURL(blob)
- try{const image=new Image();image.src=url;await image.decode();const ratio=Math.min(Math.max(2,2400/image.width),8192/Math.max(image.width,image.height));const canvas=document.createElement('canvas');canvas.width=Math.ceil(image.width*ratio);canvas.height=Math.ceil(image.height*ratio);const ctx=canvas.getContext('2d');if(!ctx)throw new Error('Canvas недоступен');ctx.scale(ratio,ratio);ctx.drawImage(image,0,0);const png=await new Promise<Blob>((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('Не удалось создать PNG')),'image/png'));const svgDocument=new DOMParser().parseFromString(svg,'image/svg+xml');const provenance=svgDocument.querySelector('metadata')?.textContent??'{}';const annotated=annotatePNG(new Uint8Array(await png.arrayBuffer()),provenance);downloadBlob(new Blob([annotated.buffer as ArrayBuffer],{type:'image/png'}),name+'.png')}
+ try{const image=new Image();image.src=url;await image.decode();const ratio=Math.min(Math.max(2,2400/image.width),8192/Math.max(image.width,image.height));const canvas=document.createElement('canvas');canvas.width=Math.ceil(image.width*ratio);canvas.height=Math.ceil(image.height*ratio);const ctx=canvas.getContext('2d');if(!ctx)throw new Error(tr('Canvas недоступен','Canvas unavailable'));ctx.scale(ratio,ratio);ctx.drawImage(image,0,0);const png=await new Promise<Blob>((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error(tr('Не удалось создать PNG','Could not create PNG'))),'image/png'));const svgDocument=new DOMParser().parseFromString(svg,'image/svg+xml');const provenance=svgDocument.querySelector('metadata')?.textContent??'{}';const annotated=annotatePNG(new Uint8Array(await png.arrayBuffer()),provenance);downloadBlob(new Blob([annotated.buffer as ArrayBuffer],{type:'image/png'}),name+'.png')}
  finally{URL.revokeObjectURL(url)}
 }
