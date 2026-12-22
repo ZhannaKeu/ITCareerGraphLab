@@ -1,0 +1,330 @@
+{
+  "title": "Experiment 1b sensitivity — unknown source proficiency assumptions",
+  "analysis_version": "experiment1b-sensitivity-1.0.0",
+  "base_protocol": "experiment1b-overlap-1.0.0",
+  "run_id": "001dd888bc1b78d3b7a4d9aee1b9ef24ad00608c9dec8ee8536e83428b3fb6b8",
+  "dataset": "931ef23ff96179ef8aa9567604b6f13b292cb616b40f6131d726873ddfb30751",
+  "record_hash": "a010c4b6a6a5b74b314af30c2a5ba6cb0b9359d1d100f0303883d534fb81511c",
+  "source_data_hash": "93aef3e71b22478c828f34f98f465f2c3019c78999e291fdda52d8036fe7ca76",
+  "classification_hash": "bec5af891d945311e0d436807e821994948403d419ff8c683d0005b63eb2a1a6",
+  "configuration_hashes": {
+    "G1": "3d73519dc7e88e32bb14cd388be6b54c2389bc3bacd6ca04278b12131dd1b67a",
+    "G2": "ce805b73d6493d030f81dd76117b9da33e944954d921b11447af1e45dfb8b762",
+    "G3": "cc22ff08483abbcc12fb962ecfdf4aa884b164ceb8a96c5f64fbe334fe83f9e8"
+  },
+  "parameters": {
+    "unknown_source_levels": [
+      0,
+      1,
+      2
+    ],
+    "graphs": [
+      "G1",
+      "G2",
+      "G3"
+    ],
+    "taus": [
+      1.0,
+      2.0,
+      3.0,
+      4.0
+    ],
+    "lambda": 1.0,
+    "weight_source": "skill_weights_by_role_final_v2.csv",
+    "algorithm": "kahn",
+    "verification_scope": "all",
+    "profile_ids": [
+      "backend:junior",
+      "backend:middle",
+      "desktop:junior",
+      "desktop:middle",
+      "embedded:junior",
+      "embedded:middle",
+      "frontend:junior",
+      "frontend:middle",
+      "fullstack:junior",
+      "fullstack:middle",
+      "ml_engineer:junior",
+      "ml_engineer:middle",
+      "mobile:junior",
+      "mobile:middle"
+    ],
+    "top_k": [
+      3,
+      5
+    ],
+    "base_protocol": "experiment1b-overlap-1.0.0"
+  },
+  "rules": {
+    "unknown_source": "Experiment 3 rule: absent individual skill requirements and explicit null source levels are unknown; A0=0 (original E1b), A1=1, A2=2 are assumptions, never observations. Known levels (incl. known zeros) unchanged.",
+    "unchanged": "Unknown target=4, missing target-role weight=1, group requirements excluded, Final v2 MAX, lexicographic Kahn, scope All.",
+    "lambda": "lambda=1 only: here B2=M3 and B1-M3 = B1-B2 is the double-counted amount.",
+    "relative_inflation": "100*(B1-M3)/M3 averaged over transitions with M3>0.",
+    "double_count_share": "sum(B1-M3) / sum(B1-B0): share of the naive prerequisite term that repeats the direct deficit.",
+    "unknown_consulted": "Originally unknown source skills among target requirements and the prerequisite closure (Experiment 3 definition).",
+    "deltas": "Scenario minus A0 at identical graph and tau.",
+    "ranking": "Per source over 13 targets; Spearman on average ranks (null if constant); Top-K ties broken by target ID."
+  },
+  "runtime": {
+    "python": "3.11.9",
+    "networkx": "3.6.1",
+    "numpy": "2.4.6"
+  },
+  "counts": {
+    "scenarios": 36,
+    "transitions": 6552
+  },
+  "invariants": {
+    "rows_checked": 6552,
+    "tolerance": 1e-12,
+    "violations": {
+      "B1_ge_M3": 0,
+      "B2_eq_M3_at_lambda_1": 0,
+      "B1_eq_B2_without_overlap_at_lambda_1": 0,
+      "B1_minus_M3_eq_lambda_times_overlap": 0,
+      "M3_ge_B0": 0,
+      "zero_direct_gives_zero_scores": 0
+    },
+    "all_passed": true
+  },
+  "a0_reproduces_experiment1b": {
+    "baseline_rows_lambda_1": 2184,
+    "a0_rows": 2184,
+    "unmatched_a0_rows": 0,
+    "max_abs_difference": 0.0,
+    "identical": true
+  },
+  "pooled": [
+    {
+      "assumption": "A0",
+      "transitions": 2184,
+      "mean_B0": 3.1142942404875704,
+      "mean_M3": 3.5575749418224296,
+      "mean_B1": 4.295429956610429,
+      "mean_B1_minus_M3": 0.7378550147879991,
+      "max_B1_minus_M3": 4.178281217874186,
+      "pct_positive_double_count": 68.04029304029304,
+      "mean_relative_inflation_pct": 18.637209361917833,
+      "double_count_share_pct": 62.46996045552226,
+      "mean_spearman_B1_M3": 0.9684720041862899,
+      "min_spearman_B1_M3": 0.8626373626373626,
+      "top3_changed_range": [
+        0,
+        5
+      ],
+      "top5_changed_range": [
+        1,
+        8
+      ],
+      "invariant_violations": 0
+    },
+    {
+      "assumption": "A1",
+      "transitions": 2184,
+      "mean_B0": 1.940850069875452,
+      "mean_M3": 2.2515202052529713,
+      "mean_B1": 2.6443735838486253,
+      "mean_B1_minus_M3": 0.3928533785956537,
+      "max_B1_minus_M3": 2.8244220420384387,
+      "pct_positive_double_count": 47.985347985347985,
+      "mean_relative_inflation_pct": 15.456760547399632,
+      "double_count_share_pct": 55.84083130029312,
+      "mean_spearman_B1_M3": 0.9811754853643784,
+      "min_spearman_B1_M3": 0.9277777777777777,
+      "top3_changed_range": [
+        0,
+        5
+      ],
+      "top5_changed_range": [
+        0,
+        9
+      ],
+      "invariant_violations": 0
+    },
+    {
+      "assumption": "A2",
+      "transitions": 2184,
+      "mean_B0": 0.9683387637663706,
+      "mean_M3": 1.0374891521707932,
+      "mean_B1": 1.127463594399473,
+      "mean_B1_minus_M3": 0.08997444222868003,
+      "max_B1_minus_M3": 1.2024722718639356,
+      "pct_positive_double_count": 19.734432234432234,
+      "mean_relative_inflation_pct": 6.248615053428659,
+      "double_count_share_pct": 56.54330745912055,
+      "mean_spearman_B1_M3": 0.9904391702581097,
+      "min_spearman_B1_M3": 0.9444444444444443,
+      "top3_changed_range": [
+        0,
+        0
+      ],
+      "top5_changed_range": [
+        0,
+        0
+      ],
+      "invariant_violations": 0
+    }
+  ],
+  "pytest": {
+    "tests": 48,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "input_manifest": {
+    "skills.csv": {
+      "sha256": "e0932d7b384c4bac58f956508dcb68c63633f13c395516c6a6d19366b5850a2d",
+      "bytes": 4888,
+      "headers": [
+        "skill_id",
+        "name",
+        "category",
+        "aliases",
+        "source"
+      ],
+      "rows": 71
+    },
+    "skill_mapping.csv": {
+      "sha256": "75048fe10271165ec39912ec73d954acdcddcdef94b593cf158c683340abb5d3",
+      "bytes": 1756,
+      "headers": [
+        "survey_name",
+        "skill_id",
+        "action"
+      ],
+      "rows": 71
+    },
+    "skill_groups.csv": {
+      "sha256": "d23b3e94501c69e11a34ca34f5d7bfb69b487a7029f2598862b0783739b70193",
+      "bytes": 1884,
+      "headers": [
+        "group_id",
+        "group_name",
+        "skill_id"
+      ],
+      "rows": 41
+    },
+    "skill_levels.csv": {
+      "sha256": "af8df77ebf939c487ceee03beef8a554b9af1fdb4e9230cdd32e7a920d39edc3",
+      "bytes": 812,
+      "headers": [
+        "level",
+        "name",
+        "description"
+      ],
+      "rows": 5
+    },
+    "prerequisites.csv": {
+      "sha256": "e4877d587f7d44f8b8e9ae9d692b509cda0f989e1d94482ec32509e2d3278540",
+      "bytes": 958,
+      "headers": [
+        "from_skill",
+        "to_skill"
+      ],
+      "rows": 51
+    },
+    "skill_dependents.csv": {
+      "sha256": "9ea1549b81c124171c308bd5142242af496ace558b9717d60a03a5d914f447e5",
+      "bytes": 919,
+      "headers": [
+        "skill_id",
+        "dependents",
+        "prerequisites"
+      ],
+      "rows": 71
+    },
+    "role_skill_weights.csv": {
+      "sha256": "f5fa4a63b0557b54508384e6dcbb8caf154a8833cc56477e81daab99e76e4812",
+      "bytes": 5954,
+      "headers": [
+        "role",
+        "skill_id",
+        "weight",
+        "source"
+      ],
+      "rows": 202
+    },
+    "role_requirements.csv": {
+      "sha256": "3e55d2e330dc5a63c4d6b2cbe44bcf80882ce356ef325cc298183b76b2dd3827",
+      "bytes": 9335,
+      "headers": [
+        "role",
+        "grade",
+        "item_id",
+        "item_type",
+        "required",
+        "weight",
+        "weight_source"
+      ],
+      "rows": 204
+    },
+    "course_skills.csv": {
+      "sha256": "8206a8a376756c6f08890968015bee31177abbc95195613964ffca7b1139138c",
+      "bytes": 1919,
+      "headers": [
+        "course_id",
+        "skill_id",
+        "contribution",
+        "note"
+      ],
+      "rows": 48
+    },
+    "skill_weights_by_role_final_v2.csv": {
+      "sha256": "0bf1cb66cea8ba0a46aaefc2442d6d71870e5b6d272bb995c183d3f99c1cca92",
+      "bytes": 11087,
+      "headers": [
+        "role",
+        "skill",
+        "raw_frequency",
+        "relative_weight",
+        "weight_0_1"
+      ],
+      "rows": 232
+    }
+  },
+  "input_sha256": {
+    "datasets/course_skills.csv": "8206a8a376756c6f08890968015bee31177abbc95195613964ffca7b1139138c",
+    "datasets/demo/course_skills.csv": "74529adeacb6732a426e9cda92fbf38649a8bc5fba44ddc846f2e8bc813b15c0",
+    "datasets/demo/prerequisites.csv": "114424146b5c3a472db5f033756b0a9c91bea0cb93be27c5af8fae75689c0c2e",
+    "datasets/demo/role_requirements.csv": "9a553044cf5673be259cda0c6db62b74761cfb72f79da9a142d9d6f86dac0a23",
+    "datasets/demo/role_skill_weights.csv": "6c9e1727556f5debb79cc99efe37c0d4249e6af11483ed9641ea5ad3463f2176",
+    "datasets/demo/skill_dependents.csv": "af9034d0050cb0949b0e75487755abcd2a016653e5a216ab994e6258becb4eb6",
+    "datasets/demo/skill_groups.csv": "ff6aea1c6d6f2c58556fb56635c6148cb691fb05f0bf6416ddebeaac963c864f",
+    "datasets/demo/skill_levels.csv": "d7874ab5e2dec7e5d6c3f7fd5494c88cdab360b43eb409dfc6317fca51cc3c41",
+    "datasets/demo/skill_mapping.csv": "6a2dadb14787338d1ddb26be958b9f8242ad0f87c8985eb56371d118b9e705b6",
+    "datasets/demo/skill_weights_by_role_final_v2.csv": "92827ba5b8dba734ac3a7ccfd9bb5c5b5e17b981c9d3f56e3eb551823c32120f",
+    "datasets/demo/skills.csv": "5a0576e0b393371714817c03ed9cbd8f63958f092b966af262ac0aa0876e8af5",
+    "datasets/prerequisite_relations_v2.json": "9f3d2407edbb32f3db77eb22af39bd4291ff0c5a77b413ffcb205e9a2a15862f",
+    "datasets/prerequisites.csv": "e4877d587f7d44f8b8e9ae9d692b509cda0f989e1d94482ec32509e2d3278540",
+    "datasets/role_requirements.csv": "3e55d2e330dc5a63c4d6b2cbe44bcf80882ce356ef325cc298183b76b2dd3827",
+    "datasets/role_skill_weights.csv": "f5fa4a63b0557b54508384e6dcbb8caf154a8833cc56477e81daab99e76e4812",
+    "datasets/skill_dependents.csv": "9ea1549b81c124171c308bd5142242af496ace558b9717d60a03a5d914f447e5",
+    "datasets/skill_groups.csv": "d23b3e94501c69e11a34ca34f5d7bfb69b487a7029f2598862b0783739b70193",
+    "datasets/skill_levels.csv": "af8df77ebf939c487ceee03beef8a554b9af1fdb4e9230cdd32e7a920d39edc3",
+    "datasets/skill_mapping.csv": "75048fe10271165ec39912ec73d954acdcddcdef94b593cf158c683340abb5d3",
+    "datasets/skill_weights_by_role_final_v2.csv": "0bf1cb66cea8ba0a46aaefc2442d6d71870e5b6d272bb995c183d3f99c1cca92",
+    "datasets/skills.csv": "e0932d7b384c4bac58f956508dcb68c63633f13c395516c6a6d19366b5850a2d",
+    "backend/app/research/prerequisite_relations_v2.json": "9f3d2407edbb32f3db77eb22af39bd4291ff0c5a77b413ffcb205e9a2a15862f",
+    "reports/experiment1b/experiment1b-manifest.json": "322375893a1ba9074d0ecbd9cf1ba23f12ce0cd30334351cc95b35321ea5a86b",
+    "reports/experiment1b/experiment1b-report.md": "a3f41cbb1b2d8ef1bec89e8796054f1f7bc9a33d8976369bb4b219646d588f03",
+    "reports/experiment1b/experiment1b-summary.csv": "35fbd1b5213e02eecae0e01cd59fa11ab61bf376568529beabd73c42c008a13c",
+    "reports/experiment1b/experiment1b-transitions.csv": "6cf5c70723f9766c4843aecb3875a51481bdf531b4de7b95520501fe0bc55d46"
+  },
+  "inputs_unchanged": true,
+  "files": {
+    "experiment1b-sensitivity-summary.csv": {
+      "sha256": "68873940d652df25a3efd62612941b7cf30cde13af84478146b80d18fd261a5b",
+      "bytes": 30252
+    },
+    "experiment1b-sensitivity-transitions.csv": {
+      "sha256": "48d7ab33ee4a35a362893da79f9169b45b2329aecc8dac63d13a40623b6804a4",
+      "bytes": 4212687
+    },
+    "experiment1b-sensitivity-report.md": {
+      "sha256": "c87db4e912bf009402839aae326fbf23b1a9aaa014da81b8b83f1e8e2dcba1a3",
+      "bytes": 13986
+    }
+  },
+  "warning": "All inputs are preliminary/Unverified. A1/A2 are assumptions, not observed proficiency. Scores are model outputs, not factual transition difficulty or recommendation quality.",
+  "compute_seconds": 5.154287124983966
+}
