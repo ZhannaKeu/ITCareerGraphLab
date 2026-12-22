@@ -1,8 +1,10 @@
-# IT Career Graph Lab
+# IT Career Graph Lab — E1–E3
 
 Рабочий исследовательский MVP для сравнения карьерных переходов на графе IT-компетенций. Исходные исследовательские CSV (преимущественно подготовлены ИИ, не прошли экспертную верификацию): **71 навык, 51 пререквизит, 7 профессий × Junior/Middle = 14 профилей, 182 направленных перехода**.
 
 React Flow показывает навыки и профессии; FastAPI рассчитывает M1/M2/M3; Recharts разделяет прямой дефицит и дополнительную prerequisite-нагрузку. Dashboard, поиск/категории/транзитивные связи, выбор ролей и уровней, параметры эксперимента, исключение/добавление связей, массовый расчёт, CSV/JSON экспорт и аудит данных реализованы.
+
+> **Это версия приложения с Experiments 1–3 и офлайн-экспериментом E1b.** Сайт: [zhannakeu.github.io/ITCareerGraphLab](https://zhannakeu.github.io/ITCareerGraphLab/). Версия с Experiments 1–4 и единым интерфейсом E1–E4 находится в отдельном репозитории [ZhannaKeu/ITCareerGraphLab-E4](https://github.com/ZhannaKeu/ITCareerGraphLab-E4) ([сайт](https://zhannakeu.github.io/ITCareerGraphLab-E4/)).
 
 ## Experiment 1b — повторный учёт дефицита навыков
 
@@ -12,7 +14,7 @@ React Flow показывает навыки и профессии; FastAPI ра
 
 Подготовлен отдельный **browser-compute** режим без FastAPI, внешней БД и регистрации. Он использует опубликованный JSON-снимок десяти CSV, рассчитывает M1/M2/M3 и Experiments 1–3 в TypeScript Web Worker и экспортирует CSV/JSON/SVG/PNG. Входные данные read-only, пользовательские расчёты — только в памяти вкладки. Локальная версия FastAPI/PostgreSQL сохранена.
 
-Целевой адрес: `https://<username>.github.io/ITCareerGraphLab/`; прямые ссылки используют hash, например `#/skills` и `#/results`. `npm run build:pages --prefix frontend` строит статический артефакт; `.github/workflows/pages.yml` проверяет Python/TypeScript parity перед публикацией. **Сайт ещё не опубликован: репозиторий, push и deployment выполняет пользователь.**
+Адрес: `https://zhannakeu.github.io/ITCareerGraphLab/`; прямые ссылки используют hash, например `#/skills` и `#/results`. `npm run build:pages --prefix frontend` строит статический артефакт; `.github/workflows/pages.yml` проверяет Python/TypeScript parity перед публикацией. Сайт публикуется этим workflow при push в `main`.
 
 Сравнены **457 сценариев / 83 174 результата переходов**; максимальное численное расхождение `3.33e-16` при atol/rtol `1e-10`. Все 42 frontend-теста прошли, локальный и Pages build успешны. Данные Unverified; устойчивость и дефициты — свойства модели, не измерение сложности или доказательство качества рекомендаций.
 
