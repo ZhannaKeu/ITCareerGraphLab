@@ -26,3 +26,23 @@
 .language-switch button+button{border-left:1px solid #d6e0ea}
 .language-switch button.selected{background:#16324f;color:#fff}
 .language-switch button:focus-visible{outline:2px solid #28b3a6;outline-offset:-2px}
+
+/* Readable dataset provenance card (display only; stored disclosure is unchanged) */
+.provenance-card{padding:22px 24px 6px;display:grid;gap:22px}
+.provenance-lead{display:grid;gap:10px}
+.provenance-badges{display:flex;gap:8px;flex-wrap:wrap}
+.provenance-statement{font-size:14px;font-weight:700;color:#2b445f;line-height:1.6}
+.provenance-lead .muted{font-size:11px}
+.provenance-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.provenance-columns h4,.provenance-counts h4{margin-bottom:10px;color:#3d5673}
+.provenance-columns ul{margin:0;padding-left:18px;display:grid;gap:8px;color:#5f7590;font-size:11px;line-height:1.7}
+.provenance-counts h4 b{color:#ae873e}
+.provenance-count-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.provenance-count-grid>div{display:flex;justify-content:space-between;gap:8px;border:1px solid #e9eff5;background:#f9fbfd;border-radius:6px;padding:8px 10px;font-size:10px;color:#7389a2}
+.provenance-count-grid strong{font-family:'IBM Plex Mono',monospace;font-weight:600;color:#4f6884;white-space:nowrap}
+.provenance-card .provenance-details{padding:14px 0 10px}
+.provenance-details dl{display:grid;gap:6px;margin:12px 0}
+.provenance-details dl>div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:10px}
+.provenance-details dt{color:#8a9cb0}
+.provenance-details dd{margin:0;overflow-wrap:anywhere}
+@media(max-width:640px){.provenance-columns{grid-template-columns:1fr}.provenance-details dl>div{grid-template-columns:1fr;gap:2px}}
