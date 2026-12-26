@@ -46,3 +46,15 @@
 .provenance-details dt{color:#8a9cb0}
 .provenance-details dd{margin:0;overflow-wrap:anywhere}
 @media(max-width:640px){.provenance-columns{grid-template-columns:1fr}.provenance-details dl>div{grid-template-columns:1fr;gap:2px}}
+
+/* Readable origin of one record in the public records table (display only) */
+.record-origin-cell{min-width:300px;max-width:520px;vertical-align:top}
+.record-origin{display:grid;gap:6px;font-size:10px;line-height:1.6;color:#5f7590}
+.record-origin>p:first-child{color:#3d5673}
+.record-origin-meta{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;color:#8396ab}
+.record-origin-meta code{font-size:10px;background:#f5f8fc;border-radius:4px;padding:1px 5px;color:#5f7590}
+.record-origin details summary{cursor:pointer;color:#7790a8}
+.record-origin dl{display:grid;gap:4px;margin:6px 0 0}
+.record-origin dl>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px}
+.record-origin dt{color:#8a9cb0}
+.record-origin dd{margin:0;overflow-wrap:anywhere}
