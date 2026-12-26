@@ -45,6 +45,12 @@ const ENTITY_LABELS:Record<string,[string,string]> = {
  survey_mapping:['Соответствия опроса','Survey mappings'],source_row:['Исходные строки CSV','Source CSV rows'],
 }
 
+// Localized wording of a stored disclosure text, wherever it appears (card or record origin).
+export function localizeDisclosure(text:string):string{
+ const wording=Object.values(WORDING).find(w=>w.source===text)
+ return wording?tr(wording.ru,wording.en):text
+}
+
 export function disclosureText(key:string,value:unknown):string{
  const text=typeof value==='string'?value:JSON.stringify(value)
  const wording=WORDING[key]
